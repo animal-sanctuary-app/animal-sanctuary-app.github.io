@@ -35,8 +35,10 @@ main { padding-bottom: 3.5rem; }
 .finds img { height: 10rem; width: auto; }
 .finds h3 { font-size: 1.15rem; line-height: 1.2; color: var(--green); margin: .8rem 0 .2rem; }
 .finds p { margin: 0; }
-.grownups { display: grid; grid-template-columns: 1fr 15rem; gap: 2.5rem; align-items: center; margin-top: 2.5rem; }
-.grownups img { border-radius: 16px; }
+.badges { display: grid; grid-template-columns: repeat(8, 1fr); gap: 1rem; max-width: 44rem; margin: 1.2rem 0 3rem; }
+.badges img { width: 100%; }
+.beside { display: grid; grid-template-columns: 1fr 15rem; gap: 2.5rem; align-items: center; margin-top: 2.5rem; }
+.beside img { border-radius: 16px; }
 .facts { padding-left: 1.2rem; max-width: 44rem; }
 .facts li { margin: .5rem 0; }
 details { background: #fff; border: 2px solid var(--line); border-radius: 14px; padding: .8rem 1.1rem; margin: .7rem 0; }
@@ -45,8 +47,9 @@ footer { border-top: 2px solid var(--line); color: var(--soft); font-size: .95re
 @media (max-width: 700px) {
   .hero .wrap { grid-template-columns: 1fr; padding-block: 2rem; }
   .shots { grid-template-columns: repeat(2, 1fr); }
-  .finds, .grownups { grid-template-columns: 1fr; }
+  .finds, .beside { grid-template-columns: 1fr; }
   .finds img { height: 8.5rem; }
-  .grownups { gap: 1.5rem; }
-  .grownups img { width: 15rem; margin: 0 auto; }
+  .badges { grid-template-columns: repeat(4, 1fr); max-width: 24rem; }
+  .beside { gap: 1.5rem; }
+  .beside img { width: 15rem; margin: 0 auto; }
 }
