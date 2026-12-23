@@ -35,6 +35,10 @@ main { padding-bottom: 3.5rem; }
 .finds img { height: 10rem; width: auto; }
 .finds h3 { font-size: 1.15rem; line-height: 1.2; color: var(--green); margin: .8rem 0 .2rem; }
 .finds p { margin: 0; }
+/* (two more finds, each with its picture beside its words) */
+.finds.pair { grid-template-columns: repeat(2, 1fr); }
+.pair > div { display: grid; grid-template-columns: 8rem 1fr; gap: 1.25rem; align-items: center; }
+.pair h3 { margin-top: 0; }
 .badges { display: grid; grid-template-columns: repeat(8, 1fr); gap: 1rem; max-width: 44rem; margin: 1.2rem 0 3rem; }
 .badges img { width: 100%; }
 .beside { display: grid; grid-template-columns: 1fr 15rem; gap: 2.5rem; align-items: center; margin-top: 2.5rem; }
@@ -47,7 +51,9 @@ footer { border-top: 2px solid var(--line); color: var(--soft); font-size: .95re
 @media (max-width: 700px) {
   .hero .wrap { grid-template-columns: 1fr; padding-block: 2rem; }
   .shots { grid-template-columns: repeat(2, 1fr); }
-  .finds, .beside { grid-template-columns: 1fr; }
+  .finds, .finds.pair, .beside { grid-template-columns: 1fr; }
+  .pair > div { display: block; }
+  .pair h3 { margin-top: .8rem; }
   .finds img { height: 8.5rem; }
   .badges { grid-template-columns: repeat(4, 1fr); max-width: 24rem; }
   .beside { gap: 1.5rem; }
