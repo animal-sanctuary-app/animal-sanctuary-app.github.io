@@ -40,6 +40,8 @@ main { padding-bottom: 3.5rem; }
 .finds.pair { grid-template-columns: repeat(2, 1fr); }
 .pair > div { display: grid; grid-template-columns: 8rem 1fr; gap: 1.25rem; align-items: center; }
 .pair h3 { margin-top: 0; }
+/* (Dino Valley and the Ice Age: square pictures, so a wider column) */
+.ages > div { grid-template-columns: 10rem 1fr; }
 .badges { display: grid; grid-template-columns: repeat(8, 1fr); gap: 1rem; max-width: 44rem; margin: 1.2rem 0 3rem; }
 .badges img { width: 100%; }
 .beside { display: grid; grid-template-columns: 1fr 15rem; gap: 2.5rem; align-items: center; margin-top: 2.5rem; }
