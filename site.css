@@ -27,8 +27,22 @@ main { padding-bottom: 3.5rem; }
 .hero p { font-size: 1.2rem; margin: 0 0 1.5rem; max-width: 32rem; }
 /* (board.jpg cropped to just the phone: no caption, as the headline says it, and no green around it.
    The rounding follows the phone's own corners.) */
-.hero img { border-radius: 6% / 3.03%; width: min(100%, 19rem); margin: 0 auto; }
+.hero .phone { border-radius: 6% / 3.03%; width: min(100%, 19rem); margin: 0 auto; }
 .soon { display: inline-block; background: var(--cream); color: #2f4a22; font-weight: 600; border-radius: 999px; padding: .55rem 1.3rem; }
+/* (a row of animals, and what a parent wants to know first) */
+.friends { display: flex; gap: .4rem; max-width: 30rem; margin: 1.6rem 0 1rem; }
+.friends img { flex: 1 1 0; min-width: 0; width: 20%; filter: drop-shadow(0 4px 5px rgba(30, 50, 20, .3)); }
+.promise { display: flex; flex-wrap: wrap; gap: .2rem 1.4rem; list-style: none; margin: 0; padding: 0; font-weight: 600; }
+.promise li::before { content: '✓ '; color: var(--cream); }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; list-style: none; margin: 1.2rem 0 3rem; padding: 0; counter-reset: step; }
+.steps li { counter-increment: step; background: #fff; border: 2px solid var(--line); border-radius: 18px; padding: 1.1rem 1rem 1.2rem; text-align: center; }
+.steps h3 { font-size: 1.15rem; line-height: 1.2; color: var(--green); margin: .7rem 0 .2rem; }
+.steps h3::before { content: counter(step) '. '; }
+.steps p { margin: 0; }
+.pic { display: grid; place-items: center; height: 6rem; }
+.pic img { height: 6rem; width: auto; }
+.apple { font-size: 4.2rem; line-height: 1; }
+.chip { background: #d95fa3; color: #fff; font-weight: 600; border-radius: 999px; padding: .6rem 1.1rem; box-shadow: 0 4px 0 #a93f7b; white-space: nowrap; }
 .shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 1.5rem; }
 .shots img { border-radius: 16px; }
 .big { font: 2rem/1.15 'Lilita One', sans-serif; margin-top: 2.8rem; }
@@ -36,16 +50,11 @@ main { padding-bottom: 3.5rem; }
 .finds img { height: 10rem; width: auto; }
 .finds h3 { font-size: 1.15rem; line-height: 1.2; color: var(--green); margin: .8rem 0 .2rem; }
 .finds p { margin: 0; }
-/* (two more finds, each with its picture beside its words) */
-.finds.pair { grid-template-columns: repeat(2, 1fr); }
-.pair > div { display: grid; grid-template-columns: 8rem 1fr; gap: 1.25rem; align-items: center; }
-.pair h3 { margin-top: 0; }
-/* (Dino Valley and the Ice Age: square pictures, so a wider column) */
-.ages > div { grid-template-columns: 10rem 1fr; }
-.badges { display: grid; grid-template-columns: repeat(8, 1fr); gap: 1rem; max-width: 44rem; margin: 1.2rem 0 3rem; }
-.badges img { width: 100%; }
-.beside { display: grid; grid-template-columns: 1fr 15rem; gap: 2.5rem; align-items: center; margin-top: 2.5rem; }
-.beside img { border-radius: 16px; }
+.grown { display: grid; grid-template-columns: 1fr 24rem; gap: 2.5rem; align-items: center; }
+.shots.two { grid-template-columns: repeat(2, 1fr); margin-top: 0; }
+.cost { background: #fff; border: 2px solid #9fd67c; border-radius: 18px; padding: 1.5rem 1.5rem 1.7rem; margin-top: 3rem; text-align: center; }
+.cost .big { margin-top: 0; }
+.cost p { max-width: 40rem; margin: .6rem auto 1.3rem; }
 .facts { padding-left: 1.2rem; max-width: 44rem; }
 .facts li { margin: .5rem 0; }
 details { background: #fff; border: 2px solid var(--line); border-radius: 14px; padding: .8rem 1.1rem; margin: .7rem 0; }
@@ -54,11 +63,20 @@ footer { border-top: 2px solid var(--line); color: var(--soft); font-size: .95re
 @media (max-width: 700px) {
   .hero .wrap { grid-template-columns: 1fr; padding-block: 2rem; }
   .shots { grid-template-columns: repeat(2, 1fr); }
-  .finds, .finds.pair, .beside { grid-template-columns: 1fr; }
-  .pair > div { display: block; }
-  .pair h3 { margin-top: .8rem; }
-  .finds img { height: 8.5rem; }
-  .badges { grid-template-columns: repeat(4, 1fr); max-width: 24rem; }
-  .beside { gap: 1.5rem; }
-  .beside img { width: 15rem; margin: 0 auto; }
+  .finds, .grown { grid-template-columns: 1fr; }
+  /* (each step, find and habitat is a row, its picture beside its words, so the page stays short) */
+  .steps { grid-template-columns: 1fr; gap: .8rem; }
+  .steps li { display: grid; grid-template-columns: 6.5rem 1fr; column-gap: 1rem; text-align: left; padding: .9rem 1rem; }
+  .steps .pic { grid-row: 1 / 3; height: 4.5rem; }
+  .steps .pic img { height: 4.5rem; }
+  .steps h3 { align-self: end; margin-top: 0; }
+  .steps .apple { font-size: 3.4rem; }
+  .steps .chip { font-size: .8rem; padding: .5rem .7rem; }
+  .finds { gap: 1.5rem; margin-bottom: 2rem; }
+  .finds > div { display: grid; grid-template-columns: 6.5rem 1fr; column-gap: 1rem; align-items: center; }
+  .finds img { height: auto; max-height: 7.5rem; width: auto; margin: 0 auto; }
+  .finds > div > img { grid-row: 1 / 3; }
+  .finds h3 { margin-top: 0; }
+  .finds h3 { align-self: end; }
+  .finds p { align-self: start; }
 }
