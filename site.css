@@ -47,6 +47,7 @@ main { padding-bottom: 3.5rem; }
 .shots img { border-radius: 16px; }
 .big { font: 2rem/1.15 'Lilita One', sans-serif; margin-top: 2.8rem; }
 .finds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin: 1.5rem 0 3rem; }
+.finds.four { grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
 .finds img { height: 10rem; width: auto; }
 .finds h3 { font-size: 1.15rem; line-height: 1.2; color: var(--green); margin: .8rem 0 .2rem; }
 .finds p { margin: 0; }
@@ -60,10 +61,11 @@ main { padding-bottom: 3.5rem; }
 details { background: #fff; border: 2px solid var(--line); border-radius: 14px; padding: .8rem 1.1rem; margin: .7rem 0; }
 summary { cursor: pointer; font-weight: 600; }
 footer { border-top: 2px solid var(--line); color: var(--soft); font-size: .95rem; padding: 1.25rem 0 2rem; }
+@media (max-width: 900px) { .finds.four { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 700px) {
   .hero .wrap { grid-template-columns: 1fr; padding-block: 2rem; }
   .shots { grid-template-columns: repeat(2, 1fr); }
-  .finds, .grown { grid-template-columns: 1fr; }
+  .finds, .finds.four, .grown { grid-template-columns: 1fr; }
   /* (each step, find and habitat is a row, its picture beside its words, so the page stays short) */
   .steps { grid-template-columns: 1fr; gap: .8rem; }
   .steps li { display: grid; grid-template-columns: 6.5rem 1fr; column-gap: 1rem; text-align: left; padding: .9rem 1rem; }
